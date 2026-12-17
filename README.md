@@ -1,6 +1,8 @@
 # Samegame
 
-A SameGame clone built with **Qt6 / QML**, playable on Windows, Linux, and Android.
+A SameGame clone built with **Qt6 / QML**, playable on Windows, Linux, Android, and in the browser.
+
+**Play in the browser: https://nanaka5437.github.io/plasma-samegame/**
 
 Originally based on [KDE/plasma-samegame](https://github.com/KDE/plasma-samegame), rewritten to remove all KDE framework dependencies and run on pure Qt6.
 

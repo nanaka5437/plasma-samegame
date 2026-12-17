@@ -408,6 +408,8 @@ Controls.ApplicationWindow {
             }
             Controls.ToolButton {
                 text: qsTr("Quit")
+                // In the browser there is nothing to quit to.
+                visible: Qt.platform.os !== "wasm"
                 onClicked: Qt.quit()
             }
             Controls.Label {

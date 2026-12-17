@@ -1,4 +1,4 @@
-add_executable(samegame main.cpp)
+qt_add_executable(samegame main.cpp)
 
 qt_add_resources(samegame "app_resources"
     PREFIX "/"
@@ -34,6 +34,12 @@ target_link_libraries(samegame PRIVATE
     Qt::Sql
     Qt::Multimedia)
 
+
+if(EMSCRIPTEN)
+    # Replace Qt's default wasm_shell.html with our own page shell.
+    configure_file(${PROJECT_SOURCE_DIR}/wasm/index.html
+                   ${CMAKE_CURRENT_BINARY_DIR}/index.html COPYONLY)
+endif()
 
 include(GNUInstallDirs)
 install(TARGETS samegame
