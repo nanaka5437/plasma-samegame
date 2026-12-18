@@ -19,9 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  QT_VERSION: '6.11.1'
-  # Qt pins the Emscripten version it was built with; 6.11.1 needs exactly this
-  EM_VERSION: '4.0.7'
+  # Qt 6.10 and later ship no Qt Multimedia for WebAssembly, and the game
+  # plays its sounds with QtMultimedia, so stay on 6.9.
+  QT_VERSION: '6.9.3'
+  # Qt pins the Emscripten version it was built with; 6.9 needs exactly this
+  EM_VERSION: '3.1.70'
 
 jobs:
   build:
