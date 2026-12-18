@@ -32,6 +32,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The web build embeds MP3 copies of the .ogg sounds (see src/CMakeLists.txt)
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Install Emscripten
         uses: emscripten-core/setup-emsdk@v16
         with:
