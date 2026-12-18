@@ -83,11 +83,7 @@ jobs:
       # Hashed file names: GitHub Pages serves everything with max-age=600,
       # so without them a browser can mix a new index.html with a stale wasm
       - name: Collect site
-        run: |
-          python3 wasm/make-dist.py build/src dist
-          # Sounds are played over HTTP in the browser (see main.cpp)
-          mkdir -p dist/sounds
-          cp src/contents/ui/sounds/*.ogg dist/sounds/
+        run: python3 wasm/make-dist.py build/src dist
 
       - uses: actions/configure-pages@v6
 

@@ -9,10 +9,6 @@
 #include <QQuickStyle>
 #include <QIcon>
 
-#ifdef Q_OS_WASM
-#include <emscripten/val.h>
-#endif
-
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -28,13 +24,12 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
 
-    // Where the sound files live. Qt's WebAssembly media player hands the URL
-    // to an HTML <audio> element, which cannot read qrc:, so the web build
-    // ships the sounds next to the page and plays them over HTTP.
+    // Where the sound files live. Qt's WebAssembly media player only plays
+    // audio it can open as a local file (it reads it with QFile into a blob
+    // URL) and does not understand qrc: URLs, so in the browser point it at
+    // the same resources through a file: URL with a ":/" resource path.
 #ifdef Q_OS_WASM
-    const QUrl page(QString::fromStdString(
-        emscripten::val::global("location")["href"].as<std::string>()));
-    const QString soundBase = page.resolved(QUrl(QStringLiteral("sounds/"))).toString();
+    const QString soundBase = QUrl::fromLocalFile(QStringLiteral(":/contents/ui/sounds/")).toString();
 #else
     const QString soundBase = QStringLiteral("qrc:/contents/ui/sounds/");
 #endif
