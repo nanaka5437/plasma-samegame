@@ -41,7 +41,7 @@ Controls.ApplicationWindow {
     // BGM プレイヤー
     MediaPlayer {
         id: bgmPlayer
-        source: "qrc:/contents/ui/sounds/bgm.ogg"
+        source: soundBase + "bgm.ogg"
         loops: MediaPlayer.Infinite
         audioOutput: AudioOutput {
             id: bgmAudio
@@ -69,25 +69,25 @@ Controls.ApplicationWindow {
     // ブロック消去音（通常）
     MediaPlayer {
         id: popSfx
-        source: "qrc:/contents/ui/sounds/pop.ogg"
+        source: soundBase + "pop.ogg"
         audioOutput: AudioOutput { volume: root.popVol }
     }
     // ブロック消去音（シェイク：7個以上）
     MediaPlayer {
         id: shakeSfx
-        source: "qrc:/contents/ui/sounds/shake.ogg"
+        source: soundBase + "shake.ogg"
         audioOutput: AudioOutput { volume: root.popVol }
     }
     // ホバーハイライト用クリック音
     MediaPlayer {
         id: clickSfx
-        source: "qrc:/contents/ui/sounds/click.ogg"
+        source: soundBase + "click.ogg"
         audioOutput: AudioOutput { volume: root.popVol }
     }
     // クリア／失敗ジングル（再生終了時に BGM を再開）
     MediaPlayer {
         id: clearSfx
-        source: "qrc:/contents/ui/sounds/clear.ogg"
+        source: soundBase + "clear.ogg"
         audioOutput: AudioOutput { volume: root.jingleVol }
         onPlaybackStateChanged:
             if (playbackState === MediaPlayer.StoppedState && root.bgmEnabled)
@@ -95,7 +95,7 @@ Controls.ApplicationWindow {
     }
     MediaPlayer {
         id: failureSfx
-        source: "qrc:/contents/ui/sounds/failure.ogg"
+        source: soundBase + "failure.ogg"
         audioOutput: AudioOutput { volume: root.jingleVol }
         onPlaybackStateChanged:
             if (playbackState === MediaPlayer.StoppedState && root.bgmEnabled)
